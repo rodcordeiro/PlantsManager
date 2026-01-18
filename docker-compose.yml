@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mosquitto
+    # restart: always
+    ports:
+      - "1883:1883"   # MQTT
+      - "9001:9001"   # WebSocket (opcional)
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  # mysql:
+  #   image: mysql:8
+  #   container_name: mysql
+  #   # restart: always
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: root
+  #     MYSQL_DATABASE: plantmanager
+  #     MYSQL_USER: plant
+  #     MYSQL_PASSWORD: plantpass
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - ./mysql-data:/var/lib/mysql
+
+  api:
+    build: ./api
+    container_name: api
+    restart: always
+    ports:
+      - "5000:8080" # API exposed
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      MQTT__HOST: mosquitto
+      MQTT__PORT: 1883
+      MQTT__USER: admin
+      MQTT__PASS: admin
+      # ConnectionStrings__Default: "server=mysql;database=plantmanager;user=plant;password=plantpass"
+      ConnectionStrings__Default: "server=mysql;database=plantmanager;user=plant;password=plantpass"
+    depends_on:
+      # - mysql
+      - mosquitto
+
