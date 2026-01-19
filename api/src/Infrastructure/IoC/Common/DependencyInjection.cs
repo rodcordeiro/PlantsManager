@@ -1,9 +1,12 @@
 ﻿using Application.Interfaces;
 using Application.Services;
-using Application.Workers;
+using Domain.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+// using Application.Workers;
+using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure.IoC.Common;
 
@@ -25,18 +28,27 @@ public static class DependencyInjection
 
         return services;
     }
+
+    public static IServiceCollection RegisterRepositories(this IServiceCollection services)
+    {
+
+        services.AddScoped<ITelemetryRepository, TelemetryRepository>();
+
+        return services;
+    }
     public static IServiceCollection RegisterServices(this IServiceCollection services)
     {
 
         services.AddScoped<ITelemetryService, TelemetryService>();
-
         return services;
     }
     public static IServiceCollection RegisterHostedServices(this IServiceCollection services)
     {
 
-        services.AddHostedService<TelemetryWorker>();
+        // services.AddHostedService<TelemetryWorker>();
 
         return services;
     }
+
+
 }
