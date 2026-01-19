@@ -10,6 +10,7 @@ public static class DependencyInjection
     {
         services.RegisterDatabases(configuration);
         services.RegisterServices();
+        services.RegisterRepositories();
 
         return services;
     }
