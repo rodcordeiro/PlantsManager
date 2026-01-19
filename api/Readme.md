@@ -48,5 +48,10 @@ while ($keep) {
 }
 ```
 ```ps
-& 'C:\Program Files\mosquitto\mosquitto_pub.exe' -h localhost -t /telemetry -m '{"deviceId":"d1","temp":25}'
+& 'C:\Program Files\mosquitto\mosquitto_pub.exe' -h localhost  `
+  -p 1883  `
+  -u rodcordeiro  `
+  -P @Drigo13  `
+  -t /telemetry  `
+  -m '{"deviceId":"d1","temp":25}'
 ```
